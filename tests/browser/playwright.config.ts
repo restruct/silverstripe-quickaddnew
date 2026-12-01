@@ -39,7 +39,6 @@ export default defineConfig({
     // Not on SS 6.1+: its FileSessionHandler does not lock the session file, so parallel specs
     // sharing one login overwrite each other's session writes (GridField state lost, 500s). One
     // worker, measured flake-free on copybutton.
-    // workers: 2,
     workers: 1,
     timeout: 30_000,
     expect: { timeout: 7_500 },
