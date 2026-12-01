@@ -20,7 +20,6 @@
    nudge would now push it below the dropdown's baseline. */
 .cms .quickaddnew-button {
     position: relative;
-    /* top: 4px; */
     z-index: 0;
     display: inline-block;
     margin-left: 5px;
@@ -32,33 +31,10 @@
     overflow: auto;
 }
 
-/* Fixes jquery ui styles that are broken in ss 5 */
-/* Disabled in 3.1.0 (2.2.0 on v2), superseded by the .quickaddnew-ui-dialog rules below. These
+/* Global .ui-dialog close-button fixes, disabled in 3.1.0 (2.2.0 on v2) and since removed, superseded by the .quickaddnew-ui-dialog rules below. These
    were unscoped, so they restyled EVERY jQuery UI dialog on a page that loaded this file, and
    right: -12px put the close button outside the dialog's top-right corner. The sprite URL was
    also hardcoded to /_resources/, which breaks under a custom resources_dir. */
-/* .ui-dialog .ui-dialog-titlebar-close { */
-/*     width: 30px; */
-/*     height: 30px; */
-/*     background: none; */
-/*     z-index: 9999; */
-/*     right: -12px; */
-/* } */
-
-/* .ui-dialog .ui-dialog-titlebar-close:hover { */
-/*     border: 0; */
-/*     opacity: 0.8; */
-/* } */
-
-/* .ui-widget-header .ui-icon-closethick { */
-/*     top: 8px; */
-/*     left: 8px; */
-/* } */
-
-/* .ui-widget-header .ui-button-icon.ui-icon-closethick { */
-/*     background-image: url('/_resources/vendor/silverstripe/admin/client/dist/images/sprite-sprites-32x32.png'); */
-/* } */
-
 /* Dialog titlebar and close button, scoped to quickaddnew's own dialog (the quickaddnew-ui-dialog
    class is added through the jQuery UI `classes` option in quickaddnew.js) and to the CMS, since
    the admin bundle's legacy jQuery UI styles are what these correct.
@@ -129,17 +105,10 @@
     opacity: 1;
 }
 
-/* Disabled: this styled a SECOND cross, drawn by font-icon-cancel added to the button itself via
+/* Removed: a :before rule here styled a SECOND cross, drawn by font-icon-cancel added to the button itself via
    the jQuery UI `classes` option. The admin already draws one with the inner .btn__icon span, so
    the dialog showed two X's, the span's pushed ~22px down below the titlebar (browser check on
    SS5). The class is no longer added; the span is styled below instead. */
-/* .cms .quickaddnew-ui-dialog .ui-dialog-titlebar-close:before { */
-/*     display: inline-block; */
-/*     font-size: 16px; */
-/*     line-height: 30px; */
-/*     vertical-align: top; */
-/* } */
-
 /* The cross itself: the admin's own <span class="font-icon-cancel btn__icon">, filling the 30x30
    button so its glyph is centred. position/top reset SS6's "position: relative; top: -0.2em"
    nudge, which is tuned for its modal header, not this box. */

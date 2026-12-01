@@ -30,7 +30,6 @@ jQuery.entwine("quickaddnew", function ($) {
                 .attr("type", "button")
                 .attr("href", "#")
                 .text(ss.i18n._t("QUICKADDNEW.AddNew"))
-                // .addClass("quickaddnew-button ss-ui-button ss-ui-button-small btn btn-secondary")
                 // btn-outline-secondary, not btn-secondary: the admin theme overrides btn-secondary
                 // to a transparent background AND border, so the trigger read as plain text next to
                 // the dropdown. The outline variant keeps a visible border. font-icon-plus adds the
@@ -86,7 +85,6 @@ jQuery.entwine("quickaddnew", function ($) {
                     // modal__close-button"), which a value here would silently replace.
                     classes: {
                         "ui-dialog": "ui-corner-all quickaddnew-ui-dialog",
-                        // "ui-dialog-titlebar-close": "font-icon-cancel",
                     },
                     position: { my: "center", at: "center", of: window },
                 });
@@ -132,7 +130,6 @@ jQuery.entwine("quickaddnew", function ($) {
                         // Replace <select> <option>'s rather than the entire HTML block
                         // to avoid JS hooks being lost on the frontend.
                         if ($newInput[0] && $newInput[0].tagName === "SELECT") {
-                            // self.html($newInput.children());
                             // Insert the options as MARKUP, not the parsed response's live
                             // <option> elements (issue #5). Moving those out of the detached
                             // single <select> one by one made the browser re-select its first
@@ -157,7 +154,6 @@ jQuery.entwine("quickaddnew", function ($) {
                     $submitButtons.removeClass("loading ui-state-disabled");
                 };
 
-                // $(this).ajaxSubmit(options);
                 // ajaxSubmit() is jquery.form, which is NOT on window.jQuery in the admin: the admin
                 // vendor.js bundles jquery.form but applies it to its internal webpack jQuery, not
                 // the global one entwine hands us, so $.fn.ajaxSubmit is undefined there and the
